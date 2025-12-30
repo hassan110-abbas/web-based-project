@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Fitness Pro Gym</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="ri-boxing-fill"></i>
+                <span>FITNESS <b>PRO</b></span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="ri-menu-fold-line"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Main Menu</span>
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="nav-link active">
+                            <i class="ri-dashboard-3-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="members.html" class="nav-link">
+                            <i class="ri-group-line"></i>
+                            <span>Members</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="memberships.html" class="nav-link">
+                            <i class="ri-vip-crown-line"></i>
+                            <span>Memberships</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="trainers.html" class="nav-link">
+                            <i class="ri-user-star-line"></i>
+                            <span>Trainers</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Management</span>
+                <ul>
+                    <li>
+                        <a href="schedule.html" class="nav-link">
+                            <i class="ri-calendar-schedule-line"></i>
+                            <span>Class Schedule</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="equipment.html" class="nav-link">
+                            <i class="ri-riding-line"></i>
+                            <span>Equipment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="payments.html" class="nav-link">
+                            <i class="ri-money-dollar-circle-line"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Other</span>
+                <ul>
+                    <li>
+                        <a href="messages.html" class="nav-link">
+                            <i class="ri-mail-line"></i>
+                            <span>Messages</span>
+                            <span class="badge" id="msgBadge">0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="nav-link">
+                            <i class="ri-settings-3-line"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" onclick="logout()" class="logout-link">
+                <i class="ri-logout-box-line"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="ri-menu-line"></i>
+                </button>
+                <div class="search-box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search members, trainers...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-btn notification-btn">
+                    <i class="ri-notification-3-line"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <i class="ri-admin-line"></i>
+                    </div>
+                    <div class="admin-info">
+                        <span class="admin-name" id="adminName">Admin</span>
+                        <span class="admin-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <h1>Welcome Back! 👋</h1>
+                    <p>Here's what's happening with your gym today.</p>
+                </div>
+                <div class="date-display">
+                    <i class="ri-calendar-line"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon members">
+                        <i class="ri-group-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalMembers">0</h3>
+                        <p>Total Members</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="ri-arrow-up-line"></i>
+                        <span>12%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon active">
+                        <i class="ri-user-follow-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeMembers">0</h3>
+                        <p>Active Members</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="ri-arrow-up-line"></i>
+                        <span>8%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon expired">
+                        <i class="ri-user-unfollow-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="expiredMembers">0</h3>
+                        <p>Expired Members</p>
+                    </div>
+                    <div class="stat-trend down">
+                        <i class="ri-arrow-down-line"></i>
+                        <span>3%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="ri-money-dollar-circle-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Rs. <span id="monthlyRevenue">0</span></h3>
+                        <p>Monthly Revenue</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="ri-arrow-up-line"></i>
+                        <span>15%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts & Tables Row -->
+            <div class="dashboard-row">
+                <!-- Recent Members -->
+                <div class="dashboard-card recent-members">
+                    <div class="card-header">
+                        <h2><i class="ri-user-add-line"></i> Recent Members</h2>
+                        <a href="members.html" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Plan</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentMembersTable">
+                                <tr>
+                                    <td colspan="4" class="loading-row">
+                                        <div class="loader"></div>
+                                        Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Membership Distribution -->
+                <div class="dashboard-card membership-dist">
+                    <div class="card-header">
+                        <h2><i class="ri-pie-chart-line"></i> Membership Plans</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="plan-stats">
+                            <div class="plan-item">
+                                <div class="plan-info">
+                                    <span class="plan-color basic"></span>
+                                    <span class="plan-name">Basic</span>
+                                </div>
+                                <span class="plan-count" id="basicCount">0</span>
+                            </div>
+                            <div class="plan-item">
+                                <div class="plan-info">
+                                    <span class="plan-color standard"></span>
+                                    <span class="plan-name">Standard</span>
+                                </div>
+                                <span class="plan-count" id="standardCount">0</span>
+                            </div>
+                            <div class="plan-item">
+                                <div class="plan-info">
+                                    <span class="plan-color premium"></span>
+                                    <span class="plan-name">Premium</span>
+                                </div>
+                                <span class="plan-count" id="premiumCount">0</span>
+                            </div>
+                            <div class="plan-item">
+                                <div class="plan-info">
+                                    <span class="plan-color annual"></span>
+                                    <span class="plan-name">Annual</span>
+                                </div>
+                                <span class="plan-count" id="annualCount">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="plan-bars">
+                            <div class="plan-bar basic" id="basicBar" style="width: 0%"></div>
+                            <div class="plan-bar standard" id="standardBar" style="width: 0%"></div>
+                            <div class="plan-bar premium" id="premiumBar" style="width: 0%"></div>
+                            <div class="plan-bar annual" id="annualBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions & Expiring Soon -->
+            <div class="dashboard-row">
+                <!-- Quick Actions -->
+                <div class="dashboard-card quick-actions">
+                    <div class="card-header">
+                        <h2><i class="ri-flashlight-line"></i> Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="actions-grid">
+                            <a href="members.html?action=add" class="action-btn">
+                                <i class="ri-user-add-line"></i>
+                                <span>Add Member</span>
+                            </a>
+                            <a href="trainers.html?action=add" class="action-btn">
+                                <i class="ri-user-star-line"></i>
+                                <span>Add Trainer</span>
+                            </a>
+                            <a href="schedule.html" class="action-btn">
+                                <i class="ri-calendar-check-line"></i>
+                                <span>Schedule Class</span>
+                            </a>
+                            <a href="payments.html" class="action-btn">
+                                <i class="ri-bank-card-line"></i>
+                                <span>Record Payment</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expiring Soon -->
+                <div class="dashboard-card expiring-soon">
+                    <div class="card-header">
+                        <h2><i class="ri-alarm-warning-line"></i> Expiring Soon</h2>
+                        <span class="badge warning" id="expiringBadge">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="expiring-list" id="expiringList">
+                            <div class="loading-row">
+                                <div class="loader"></div>
+                                Loading...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Attendance & Today's Schedule -->
+            <div class="dashboard-row">
+                <!-- Today's Attendance -->
+                <div class="dashboard-card attendance">
+                    <div class="card-header">
+                        <h2><i class="ri-calendar-check-line"></i> Today's Overview</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="attendance-stats">
+                            <div class="attendance-item">
+                                <div class="attendance-icon morning">
+                                    <i class="ri-sun-line"></i>
+                                </div>
+                                <div class="attendance-info">
+                                    <h4 id="morningCount">0</h4>
+                                    <p>Morning Shift</p>
+                                </div>
+                            </div>
+                            <div class="attendance-item">
+                                <div class="attendance-icon afternoon">
+                                    <i class="ri-sun-foggy-line"></i>
+                                </div>
+                                <div class="attendance-info">
+                                    <h4 id="afternoonCount">0</h4>
+                                    <p>Afternoon Shift</p>
+                                </div>
+                            </div>
+                            <div class="attendance-item">
+                                <div class="attendance-icon evening">
+                                    <i class="ri-moon-line"></i>
+                                </div>
+                                <div class="attendance-info">
+                                    <h4 id="eveningCount">0</h4>
+                                    <p>Evening Shift</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fitness Goals Distribution -->
+                <div class="dashboard-card goals-dist">
+                    <div class="card-header">
+                        <h2><i class="ri-focus-3-line"></i> Member Goals</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="goals-list">
+                            <div class="goal-item">
+                                <i class="ri-scales-line"></i>
+                                <span class="goal-name">Weight Loss</span>
+                                <span class="goal-count" id="weightlossGoal">0</span>
+                            </div>
+                            <div class="goal-item">
+                                <i class="ri-boxing-line"></i>
+                                <span class="goal-name">Muscle Building</span>
+                                <span class="goal-count" id="muscleGoal">0</span>
+                            </div>
+                            <div class="goal-item">
+                                <i class="ri-heart-pulse-line"></i>
+                                <span class="goal-name">General Fitness</span>
+                                <span class="goal-count" id="fitnessGoal">0</span>
+                            </div>
+                            <div class="goal-item">
+                                <i class="ri-riding-line"></i>
+                                <span class="goal-name">Strength Training</span>
+                                <span class="goal-count" id="strengthGoal">0</span>
+                            </div>
+                            <div class="goal-item">
+                                <i class="ri-mental-health-line"></i>
+                                <span class="goal-name">Flexibility & Yoga</span>
+                                <span class="goal-count" id="flexibilityGoal">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/admin.js"></script>
+</body>
+</html>

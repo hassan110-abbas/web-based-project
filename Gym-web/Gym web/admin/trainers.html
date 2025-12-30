@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainers | Fitness Pro Gym Admin</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <style>
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .trainer-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .trainer-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .trainer-image {
+            height: 200px;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+        
+        .trainer-info {
+            padding: 25px;
+        }
+        
+        .trainer-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .trainer-specialty {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .trainer-stats {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+        
+        .trainer-stat {
+            text-align: center;
+        }
+        
+        .trainer-stat h4 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--primary-color);
+        }
+        
+        .trainer-stat p {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+        }
+        
+        .trainer-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .trainer-actions .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="ri-boxing-fill"></i>
+                <span>FITNESS <b>PRO</b></span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="ri-menu-fold-line"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Main Menu</span>
+                <ul>
+                    <li><a href="dashboard.html" class="nav-link"><i class="ri-dashboard-3-line"></i><span>Dashboard</span></a></li>
+                    <li><a href="members.html" class="nav-link"><i class="ri-group-line"></i><span>Members</span></a></li>
+                    <li><a href="memberships.html" class="nav-link"><i class="ri-vip-crown-line"></i><span>Memberships</span></a></li>
+                    <li><a href="trainers.html" class="nav-link active"><i class="ri-user-star-line"></i><span>Trainers</span></a></li>
+                </ul>
+            </div>
+            <div class="nav-section">
+                <span class="nav-section-title">Management</span>
+                <ul>
+                    <li><a href="schedule.html" class="nav-link"><i class="ri-calendar-schedule-line"></i><span>Class Schedule</span></a></li>
+                    <li><a href="equipment.html" class="nav-link"><i class="ri-riding-line"></i><span>Equipment</span></a></li>
+                    <li><a href="payments.html" class="nav-link"><i class="ri-money-dollar-circle-line"></i><span>Payments</span></a></li>
+                </ul>
+            </div>
+            <div class="nav-section">
+                <span class="nav-section-title">Other</span>
+                <ul>
+                    <li><a href="messages.html" class="nav-link"><i class="ri-mail-line"></i><span>Messages</span></a></li>
+                    <li><a href="settings.html" class="nav-link"><i class="ri-settings-3-line"></i><span>Settings</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" onclick="logout()" class="logout-link">
+                <i class="ri-logout-box-line"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="mobileToggle"><i class="ri-menu-line"></i></button>
+                <div class="search-box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search trainers...">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar"><i class="ri-admin-line"></i></div>
+                    <div class="admin-info">
+                        <span class="admin-name" id="adminName">Admin</span>
+                        <span class="admin-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <div class="page-header-bar">
+                <h1 class="page-title"><i class="ri-user-star-line"></i> Trainers Management</h1>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="addTrainer()">
+                        <i class="ri-user-add-line"></i> Add Trainer
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-grid" style="margin-bottom: 30px;">
+                <div class="stat-card">
+                    <div class="stat-icon members"><i class="ri-user-star-line"></i></div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Total Trainers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon active"><i class="ri-user-follow-line"></i></div>
+                    <div class="stat-info">
+                        <h3>10</h3>
+                        <p>Active Trainers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon revenue"><i class="ri-group-line"></i></div>
+                    <div class="stat-info">
+                        <h3>125</h3>
+                        <p>Members Assigned</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trainers Grid -->
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Ahmed Khan</h3>
+                        <p class="trainer-specialty">Strength & Conditioning</p>
+                        <div class="trainer-stats">
+                            <div class="trainer-stat">
+                                <h4>5+</h4>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>25</h4>
+                                <p>Clients</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>4.9</h4>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                        <div class="trainer-actions">
+                            <button class="btn btn-secondary"><i class="ri-eye-line"></i> View</button>
+                            <button class="btn btn-primary"><i class="ri-edit-line"></i> Edit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Sara Ali</h3>
+                        <p class="trainer-specialty">Yoga & Flexibility</p>
+                        <div class="trainer-stats">
+                            <div class="trainer-stat">
+                                <h4>8+</h4>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>30</h4>
+                                <p>Clients</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>4.8</h4>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                        <div class="trainer-actions">
+                            <button class="btn btn-secondary"><i class="ri-eye-line"></i> View</button>
+                            <button class="btn btn-primary"><i class="ri-edit-line"></i> Edit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Bilal Shah</h3>
+                        <p class="trainer-specialty">Weight Loss Expert</p>
+                        <div class="trainer-stats">
+                            <div class="trainer-stat">
+                                <h4>6+</h4>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>20</h4>
+                                <p>Clients</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>4.7</h4>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                        <div class="trainer-actions">
+                            <button class="btn btn-secondary"><i class="ri-eye-line"></i> View</button>
+                            <button class="btn btn-primary"><i class="ri-edit-line"></i> Edit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Usman Raza</h3>
+                        <p class="trainer-specialty">CrossFit & HIIT</p>
+                        <div class="trainer-stats">
+                            <div class="trainer-stat">
+                                <h4>4+</h4>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>22</h4>
+                                <p>Clients</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>4.9</h4>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                        <div class="trainer-actions">
+                            <button class="btn btn-secondary"><i class="ri-eye-line"></i> View</button>
+                            <button class="btn btn-primary"><i class="ri-edit-line"></i> Edit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Imran Ali</h3>
+                        <p class="trainer-specialty">Bodybuilding</p>
+                        <div class="trainer-stats">
+                            <div class="trainer-stat">
+                                <h4>10+</h4>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>18</h4>
+                                <p>Clients</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>5.0</h4>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                        <div class="trainer-actions">
+                            <button class="btn btn-secondary"><i class="ri-eye-line"></i> View</button>
+                            <button class="btn btn-primary"><i class="ri-edit-line"></i> Edit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Kamran Shah</h3>
+                        <p class="trainer-specialty">Personal Training</p>
+                        <div class="trainer-stats">
+                            <div class="trainer-stat">
+                                <h4>3+</h4>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>15</h4>
+                                <p>Clients</p>
+                            </div>
+                            <div class="trainer-stat">
+                                <h4>4.6</h4>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                        <div class="trainer-actions">
+                            <button class="btn btn-secondary"><i class="ri-eye-line"></i> View</button>
+                            <button class="btn btn-primary"><i class="ri-edit-line"></i> Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/admin.js"></script>
+    <script>
+        function addTrainer() {
+            alert('Add trainer functionality (Demo mode)');
+        }
+    </script>
+</body>
+</html>
