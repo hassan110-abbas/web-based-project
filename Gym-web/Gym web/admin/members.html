@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members | Fitness Pro Gym Admin</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="ri-boxing-fill"></i>
+                <span>FITNESS <b>PRO</b></span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="ri-menu-fold-line"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Main Menu</span>
+                <ul>
+                    <li><a href="dashboard.html" class="nav-link"><i class="ri-dashboard-3-line"></i><span>Dashboard</span></a></li>
+                    <li><a href="members.html" class="nav-link active"><i class="ri-group-line"></i><span>Members</span></a></li>
+                    <li><a href="memberships.html" class="nav-link"><i class="ri-vip-crown-line"></i><span>Memberships</span></a></li>
+                    <li><a href="trainers.html" class="nav-link"><i class="ri-user-star-line"></i><span>Trainers</span></a></li>
+                </ul>
+            </div>
+            <div class="nav-section">
+                <span class="nav-section-title">Management</span>
+                <ul>
+                    <li><a href="schedule.html" class="nav-link"><i class="ri-calendar-schedule-line"></i><span>Class Schedule</span></a></li>
+                    <li><a href="equipment.html" class="nav-link"><i class="ri-riding-line"></i><span>Equipment</span></a></li>
+                    <li><a href="payments.html" class="nav-link"><i class="ri-money-dollar-circle-line"></i><span>Payments</span></a></li>
+                </ul>
+            </div>
+            <div class="nav-section">
+                <span class="nav-section-title">Other</span>
+                <ul>
+                    <li><a href="messages.html" class="nav-link"><i class="ri-mail-line"></i><span>Messages</span></a></li>
+                    <li><a href="settings.html" class="nav-link"><i class="ri-settings-3-line"></i><span>Settings</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" onclick="logout()" class="logout-link">
+                <i class="ri-logout-box-line"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="mobileToggle"><i class="ri-menu-line"></i></button>
+                <div class="search-box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search members..." id="searchInput">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar"><i class="ri-admin-line"></i></div>
+                    <div class="admin-info">
+                        <span class="admin-name" id="adminName">Admin</span>
+                        <span class="admin-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <!-- Page Header -->
+            <div class="page-header-bar">
+                <h1 class="page-title"><i class="ri-group-line"></i> Members Management</h1>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="exportMembers()">
+                        <i class="ri-download-line"></i> Export
+                    </button>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        <i class="ri-user-add-line"></i> Add Member
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select class="filter-select" id="statusFilter" onchange="loadMembers()">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="expired">Expired</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Plan:</label>
+                    <select class="filter-select" id="planFilter" onchange="loadMembers()">
+                        <option value="">All Plans</option>
+                        <option value="basic">Basic</option>
+                        <option value="standard">Standard</option>
+                        <option value="premium">Premium</option>
+                        <option value="annual">Annual</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Members Table -->
+            <div class="dashboard-card">
+                <div class="card-body">
+                    <div class="full-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Contact</th>
+                                    <th>Plan</th>
+                                    <th>Status</th>
+                                    <th>Expiry</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTable">
+                                <tr>
+                                    <td colspan="6" class="loading-row">
+                                        <div class="loader"></div>
+                                        Loading members...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Add/Edit Member Modal -->
+    <div class="modal-overlay" id="memberModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="ri-user-add-line"></i> <span id="modalTitle">Add New Member</span></h2>
+                <button class="modal-close" onclick="closeModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="memberForm">
+                    <input type="hidden" id="memberId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Age *</label>
+                            <input type="number" id="age" min="14" max="70" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Membership Plan *</label>
+                            <select id="plan" required>
+                                <option value="">Select Plan</option>
+                                <option value="basic">Basic - Rs. 3,000/month</option>
+                                <option value="standard">Standard - Rs. 7,200/3 months</option>
+                                <option value="premium">Premium - Rs. 17,000/6 months</option>
+                                <option value="annual">Annual - Rs. 28,000/year</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Preferred Shift</label>
+                            <select id="shift">
+                                <option value="">Select Shift</option>
+                                <option value="morning">Morning (6AM - 10AM)</option>
+                                <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                                <option value="evening">Evening (5PM - 9PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fitness Goal</label>
+                            <select id="goals">
+                                <option value="">Select Goal</option>
+                                <option value="weightloss">Weight Loss</option>
+                                <option value="muscle">Muscle Building</option>
+                                <option value="fitness">General Fitness</option>
+                                <option value="strength">Strength Training</option>
+                                <option value="flexibility">Flexibility & Yoga</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="address" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="form-row" id="passwordRow">
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" id="password" minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="status">
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="expired">Expired</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveMember()">
+                    <i class="ri-save-line"></i> Save Member
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- View Member Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="ri-user-line"></i> Member Details</h2>
+                <button class="modal-close" onclick="closeViewModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body" id="viewModalContent">
+                <!-- Content loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeViewModal()">Close</button>
+                <button class="btn btn-primary" onclick="editFromView()">
+                    <i class="ri-edit-line"></i> Edit Member
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/admin.js"></script>
+    <script>
+        let currentPage = 1;
+        const perPage = 10;
+        let currentMemberId = null;
+        
+        // Load members on page load
+        document.addEventListener('DOMContentLoaded', loadMembers);
+        
+        // Search functionality
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(loadMembers, 500);
+        });
+        
+        async function loadMembers() {
+            const table = document.getElementById('membersTable');
+            table.innerHTML = '<tr><td colspan="6" class="loading-row"><div class="loader"></div>Loading...</td></tr>';
+            
+            const status = document.getElementById('statusFilter').value;
+            const plan = document.getElementById('planFilter').value;
+            const search = document.getElementById('searchInput').value;
+            
+            let url = `../backend/api/get_members.php?limit=${perPage}&offset=${(currentPage-1)*perPage}`;
+            if (status) url += `&status=${status}`;
+            if (plan) url += `&plan=${plan}`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+            
+            try {
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (result.success && result.data.length > 0) {
+                    table.innerHTML = result.data.map(m => `
+                        <tr>
+                            <td>
+                                <div class="member-cell">
+                                    <div class="member-avatar">${getInitials(m.fullname)}</div>
+                                    <div>
+                                        <div class="member-name">${m.fullname}</div>
+                                        <div class="member-id">${m.member_id}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>${m.phone}</div>
+                                <div class="member-id">${m.email || '-'}</div>
+                            </td>
+                            <td><span class="plan-badge ${m.membership_plan}">${capitalizeFirst(m.membership_plan)}</span></td>
+                            <td><span class="status-badge ${m.status}">${capitalizeFirst(m.status)}</span></td>
+                            <td>${m.membership_end ? formatDate(m.membership_end) : '-'}</td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn-small" onclick="viewMember(${m.id})" title="View">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="action-btn-small" onclick="editMember(${m.id})" title="Edit">
+                                        <i class="ri-edit-line"></i>
+                                    </button>
+                                    <button class="action-btn-small delete" onclick="deleteMember(${m.id})" title="Delete">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                    
+                    renderPagination(result.total);
+                } else {
+                    table.innerHTML = '<tr><td colspan="6" class="empty-state"><i class="ri-user-unfollow-line"></i><h3>No Members Found</h3><p>Try adjusting your filters</p></td></tr>';
+                    document.getElementById('pagination').innerHTML = '';
+                }
+            } catch (error) {
+                console.error(error);
+                // Show demo data
+                showDemoMembersTable(table);
+            }
+        }
+        
+        function showDemoMembersTable(table) {
+            const demo = [
+                { id: 1, fullname: 'Hassan Abbas', member_id: 'FPG20250001', phone: '0300-1234567', email: 'hassan@example.com', membership_plan: 'premium', status: 'active', membership_end: '2026-06-28' },
+                { id: 2, fullname: 'Ali Khan', member_id: 'FPG20250002', phone: '0301-2345678', email: 'ali@example.com', membership_plan: 'basic', status: 'active', membership_end: '2026-01-15' },
+                { id: 3, fullname: 'Ahmed Raza', member_id: 'FPG20250003', phone: '0302-3456789', email: null, membership_plan: 'standard', status: 'active', membership_end: '2026-03-20' },
+                { id: 4, fullname: 'Usman Ali', member_id: 'FPG20250004', phone: '0303-4567890', email: 'usman@example.com', membership_plan: 'annual', status: 'active', membership_end: '2026-12-25' },
+                { id: 5, fullname: 'Bilal Shah', member_id: 'FPG20250005', phone: '0304-5678901', email: null, membership_plan: 'basic', status: 'expired', membership_end: '2025-12-15' }
+            ];
+            
+            table.innerHTML = demo.map(m => `
+                <tr>
+                    <td>
+                        <div class="member-cell">
+                            <div class="member-avatar">${getInitials(m.fullname)}</div>
+                            <div>
+                                <div class="member-name">${m.fullname}</div>
+                                <div class="member-id">${m.member_id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div>${m.phone}</div>
+                        <div class="member-id">${m.email || '-'}</div>
+                    </td>
+                    <td><span class="plan-badge ${m.membership_plan}">${capitalizeFirst(m.membership_plan)}</span></td>
+                    <td><span class="status-badge ${m.status}">${capitalizeFirst(m.status)}</span></td>
+                    <td>${formatDate(m.membership_end)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn-small" onclick="viewMember(${m.id})" title="View">
+                                <i class="ri-eye-line"></i>
+                            </button>
+                            <button class="action-btn-small" onclick="editMember(${m.id})" title="Edit">
+                                <i class="ri-edit-line"></i>
+                            </button>
+                            <button class="action-btn-small delete" onclick="deleteMember(${m.id})" title="Delete">
+                                <i class="ri-delete-bin-line"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function renderPagination(total) {
+            const totalPages = Math.ceil(total / perPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let html = `<button class="page-btn" onclick="goToPage(${currentPage-1})" ${currentPage === 1 ? 'disabled' : ''}><i class="ri-arrow-left-s-line"></i></button>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span style="color:var(--gray-text)">...</span>`;
+                }
+            }
+            
+            html += `<button class="page-btn" onclick="goToPage(${currentPage+1})" ${currentPage === totalPages ? 'disabled' : ''}><i class="ri-arrow-right-s-line"></i></button>`;
+            
+            pagination.innerHTML = html;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            loadMembers();
+        }
+        
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Member';
+            document.getElementById('memberForm').reset();
+            document.getElementById('memberId').value = '';
+            document.getElementById('passwordRow').style.display = 'grid';
+            document.getElementById('password').required = true;
+            document.getElementById('memberModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('memberModal').classList.remove('active');
+        }
+        
+        function closeViewModal() {
+            document.getElementById('viewModal').classList.remove('active');
+        }
+        
+        async function viewMember(id) {
+            currentMemberId = id;
+            // For demo, show static content
+            document.getElementById('viewModalContent').innerHTML = `
+                <div style="text-align:center;padding:20px;">
+                    <div class="member-avatar" style="width:80px;height:80px;font-size:2rem;margin:0 auto 20px;">HA</div>
+                    <h3 style="font-family:'Oswald',sans-serif;font-size:1.5rem;">Hassan Abbas</h3>
+                    <p style="color:var(--gray-text);">FPG20250001</p>
+                </div>
+                <div class="info-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px;">
+                    <div style="background:var(--dark-bg);padding:15px;border-radius:10px;">
+                        <p style="color:var(--gray-text);font-size:0.85rem;">Phone</p>
+                        <p style="font-weight:500;">0300-1234567</p>
+                    </div>
+                    <div style="background:var(--dark-bg);padding:15px;border-radius:10px;">
+                        <p style="color:var(--gray-text);font-size:0.85rem;">Email</p>
+                        <p style="font-weight:500;">hassan@example.com</p>
+                    </div>
+                    <div style="background:var(--dark-bg);padding:15px;border-radius:10px;">
+                        <p style="color:var(--gray-text);font-size:0.85rem;">Plan</p>
+                        <p style="font-weight:500;color:var(--primary-color);">Premium</p>
+                    </div>
+                    <div style="background:var(--dark-bg);padding:15px;border-radius:10px;">
+                        <p style="color:var(--gray-text);font-size:0.85rem;">Status</p>
+                        <p style="font-weight:500;color:#4CAF50;">Active</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('viewModal').classList.add('active');
+        }
+        
+        function editMember(id) {
+            currentMemberId = id;
+            document.getElementById('modalTitle').textContent = 'Edit Member';
+            document.getElementById('memberId').value = id;
+            document.getElementById('password').required = false;
+            document.getElementById('memberModal').classList.add('active');
+        }
+        
+        function editFromView() {
+            closeViewModal();
+            editMember(currentMemberId);
+        }
+        
+        async function saveMember() {
+            const form = document.getElementById('memberForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            alert('Member saved successfully! (Demo mode)');
+            closeModal();
+            loadMembers();
+        }
+        
+        async function deleteMember(id) {
+            if (!confirm('Are you sure you want to delete this member?')) return;
+            alert('Member deleted! (Demo mode)');
+            loadMembers();
+        }
+        
+        function exportMembers() {
+            alert('Exporting members... (Demo mode)');
+        }
+        
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        }
+        
+        function capitalizeFirst(str) {
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        }
+        
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+    </script>
+</body>
+</html>

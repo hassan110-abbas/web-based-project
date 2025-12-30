@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memberships | Fitness Pro Gym Admin</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <style>
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .plan-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .plan-card:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .plan-card.featured {
+            border-color: var(--primary-color);
+            position: relative;
+        }
+        
+        .plan-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .plan-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 77, 77, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .plan-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .plan-price {
+            margin-bottom: 25px;
+        }
+        
+        .plan-price .amount {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .plan-price .period {
+            color: var(--gray-text);
+        }
+        
+        .plan-features {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .plan-features li {
+            padding: 10px 0;
+            color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features li i {
+            color: var(--primary-color);
+        }
+        
+        .plan-subscribers {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .plan-subscribers i {
+            color: var(--primary-color);
+        }
+        
+        .plan-subscribers strong {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="ri-boxing-fill"></i>
+                <span>FITNESS <b>PRO</b></span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="ri-menu-fold-line"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Main Menu</span>
+                <ul>
+                    <li><a href="dashboard.html" class="nav-link"><i class="ri-dashboard-3-line"></i><span>Dashboard</span></a></li>
+                    <li><a href="members.html" class="nav-link"><i class="ri-group-line"></i><span>Members</span></a></li>
+                    <li><a href="memberships.html" class="nav-link active"><i class="ri-vip-crown-line"></i><span>Memberships</span></a></li>
+                    <li><a href="trainers.html" class="nav-link"><i class="ri-user-star-line"></i><span>Trainers</span></a></li>
+                </ul>
+            </div>
+            <div class="nav-section">
+                <span class="nav-section-title">Management</span>
+                <ul>
+                    <li><a href="schedule.html" class="nav-link"><i class="ri-calendar-schedule-line"></i><span>Class Schedule</span></a></li>
+                    <li><a href="equipment.html" class="nav-link"><i class="ri-riding-line"></i><span>Equipment</span></a></li>
+                    <li><a href="payments.html" class="nav-link"><i class="ri-money-dollar-circle-line"></i><span>Payments</span></a></li>
+                </ul>
+            </div>
+            <div class="nav-section">
+                <span class="nav-section-title">Other</span>
+                <ul>
+                    <li><a href="messages.html" class="nav-link"><i class="ri-mail-line"></i><span>Messages</span></a></li>
+                    <li><a href="settings.html" class="nav-link"><i class="ri-settings-3-line"></i><span>Settings</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" onclick="logout()" class="logout-link">
+                <i class="ri-logout-box-line"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="mobileToggle"><i class="ri-menu-line"></i></button>
+                <h2 style="font-family:'Oswald',sans-serif;">Membership Plans</h2>
+            </div>
+            <div class="header-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar"><i class="ri-admin-line"></i></div>
+                    <div class="admin-info">
+                        <span class="admin-name" id="adminName">Admin</span>
+                        <span class="admin-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <div class="page-header-bar">
+                <h1 class="page-title"><i class="ri-vip-crown-line"></i> Membership Plans</h1>
+                <div class="page-actions">
+                    <button class="btn btn-primary">
+                        <i class="ri-add-line"></i> Add New Plan
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Plans Grid -->
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-icon">
+                        <i class="ri-medal-line"></i>
+                    </div>
+                    <h3 class="plan-name">Basic Plan</h3>
+                    <div class="plan-price">
+                        <span class="amount">Rs. 3,000</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <div class="plan-subscribers">
+                        <i class="ri-group-line"></i>
+                        <strong>45</strong>
+                        <span style="color:var(--gray-text)">Active Subscribers</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ri-check-line"></i> Gym Equipment Access</li>
+                        <li><i class="ri-check-line"></i> Locker Room</li>
+                        <li><i class="ri-check-line"></i> Free Assessment</li>
+                        <li><i class="ri-close-line" style="color:var(--gray-text)"></i> <span style="color:var(--gray-text)">Personal Trainer</span></li>
+                        <li><i class="ri-close-line" style="color:var(--gray-text)"></i> <span style="color:var(--gray-text)">Diet Plan</span></li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width:100%">
+                        <i class="ri-edit-line"></i> Edit Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card featured">
+                    <div class="plan-icon">
+                        <i class="ri-vip-crown-line"></i>
+                    </div>
+                    <h3 class="plan-name">Standard Plan</h3>
+                    <div class="plan-price">
+                        <span class="amount">Rs. 7,200</span>
+                        <span class="period">/3 months</span>
+                    </div>
+                    <div class="plan-subscribers">
+                        <i class="ri-group-line"></i>
+                        <strong>35</strong>
+                        <span style="color:var(--gray-text)">Active Subscribers</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ri-check-line"></i> All Basic Features</li>
+                        <li><i class="ri-check-line"></i> Group Classes</li>
+                        <li><i class="ri-check-line"></i> 20% Discount</li>
+                        <li><i class="ri-check-line"></i> Fitness Tracking</li>
+                        <li><i class="ri-close-line" style="color:var(--gray-text)"></i> <span style="color:var(--gray-text)">Personal Trainer</span></li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width:100%">
+                        <i class="ri-edit-line"></i> Edit Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-icon">
+                        <i class="ri-star-line"></i>
+                    </div>
+                    <h3 class="plan-name">Premium Plan</h3>
+                    <div class="plan-price">
+                        <span class="amount">Rs. 17,000</span>
+                        <span class="period">/6 months</span>
+                    </div>
+                    <div class="plan-subscribers">
+                        <i class="ri-group-line"></i>
+                        <strong>30</strong>
+                        <span style="color:var(--gray-text)">Active Subscribers</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ri-check-line"></i> All Standard Features</li>
+                        <li><i class="ri-check-line"></i> Personal Trainer</li>
+                        <li><i class="ri-check-line"></i> Diet Consultation</li>
+                        <li><i class="ri-check-line"></i> Sauna Access</li>
+                        <li><i class="ri-check-line"></i> Priority Support</li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width:100%">
+                        <i class="ri-edit-line"></i> Edit Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-icon">
+                        <i class="ri-trophy-line"></i>
+                    </div>
+                    <h3 class="plan-name">Annual Plan</h3>
+                    <div class="plan-price">
+                        <span class="amount">Rs. 28,000</span>
+                        <span class="period">/year</span>
+                    </div>
+                    <div class="plan-subscribers">
+                        <i class="ri-group-line"></i>
+                        <strong>15</strong>
+                        <span style="color:var(--gray-text)">Active Subscribers</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ri-check-line"></i> All Premium Features</li>
+                        <li><i class="ri-check-line"></i> Free Merchandise</li>
+                        <li><i class="ri-check-line"></i> Guest Passes (5)</li>
+                        <li><i class="ri-check-line"></i> Freeze Option</li>
+                        <li><i class="ri-check-line"></i> VIP Events Access</li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width:100%">
+                        <i class="ri-edit-line"></i> Edit Plan
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Revenue Stats -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="ri-line-chart-line"></i> Revenue by Plan</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:rgba(33, 150, 243, 0.15);color:#2196F3;"><i class="ri-medal-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Rs. 135,000</h3>
+                                <p>Basic Plan Revenue</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:rgba(156, 39, 176, 0.15);color:#9C27B0;"><i class="ri-vip-crown-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Rs. 252,000</h3>
+                                <p>Standard Plan Revenue</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:rgba(255, 152, 0, 0.15);color:#FF9800;"><i class="ri-star-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Rs. 510,000</h3>
+                                <p>Premium Plan Revenue</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:rgba(255, 77, 77, 0.15);color:var(--primary-color);"><i class="ri-trophy-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Rs. 420,000</h3>
+                                <p>Annual Plan Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/admin.js"></script>
+</body>
+</html>

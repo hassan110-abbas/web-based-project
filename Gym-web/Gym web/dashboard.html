@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Fitness Pro Gym</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        .dashboard {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            padding-top: 100px;
+        }
+        
+        .dashboard-header {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .user-details h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        
+        .user-details .member-id {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .user-details .member-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        
+        .status-active {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+        
+        .status-expired {
+            background: rgba(255, 77, 77, 0.2);
+            color: var(--primary-color);
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #FFC107;
+        }
+        
+        .logout-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logout-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 77, 77, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .stat-card h3 {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .stat-card .stat-value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-top: 5px;
+        }
+        
+        .info-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        
+        .info-section h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-section h3 i {
+            color: var(--primary-color);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            padding: 15px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+        }
+        
+        .info-item label {
+            display: block;
+            color: var(--gray-text);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        
+        .info-item span {
+            color: var(--white);
+            font-weight: 500;
+        }
+        
+        .membership-progress {
+            margin-top: 30px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .progress-header span {
+            color: var(--gray-text);
+        }
+        
+        .progress-header strong {
+            color: var(--primary-color);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            padding: 20px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        
+        .action-btn i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .no-login-message {
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .no-login-message i {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+        
+        .no-login-message h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+        
+        .no-login-message p {
+            color: var(--gray-text);
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <i class="ri-boxing-fill"></i>
+            FITNESS <span>PRO</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="services.html" class="nav-link">Services</a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="dashboard.html" class="nav-cta active">
+            <i class="ri-user-line"></i> Dashboard
+        </a>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="container">
+            <!-- Content will be loaded by JavaScript -->
+            <div id="dashboardContent">
+                <!-- No Login Message (shown if not logged in) -->
+                <div class="no-login-message" id="noLoginMessage" style="display: none;">
+                    <i class="ri-lock-line"></i>
+                    <h2>Access Denied</h2>
+                    <p>Please login to access your dashboard</p>
+                    <a href="login.html" class="btn btn-primary">
+                        <i class="ri-login-box-line"></i> Login Now
+                    </a>
+                </div>
+                
+                <!-- Dashboard Content (shown if logged in) -->
+                <div id="memberDashboard" style="display: none;">
+                    <!-- Header -->
+                    <div class="dashboard-header">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userInitials">JD</div>
+                            <div class="user-details">
+                                <h2 id="userName">John Doe</h2>
+                                <p class="member-id">Member ID: <span id="memberId">FPG20240001</span></p>
+                                <span class="member-status status-active" id="memberStatus">Active</span>
+                            </div>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="ri-logout-box-line"></i> Logout
+                        </button>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <h3>Days Remaining</h3>
+                                    <p class="stat-value" id="daysRemaining">30</p>
+                                </div>
+                                <div class="stat-card-icon">
+                                    <i class="ri-calendar-check-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <h3>Membership Plan</h3>
+                                    <p class="stat-value" id="memberPlan">Basic</p>
+                                </div>
+                                <div class="stat-card-icon">
+                                    <i class="ri-vip-crown-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <h3>Preferred Shift</h3>
+                                    <p class="stat-value" id="memberShift">Morning</p>
+                                </div>
+                                <div class="stat-card-icon">
+                                    <i class="ri-time-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <h3>Fitness Goal</h3>
+                                    <p class="stat-value" id="memberGoal">Fitness</p>
+                                </div>
+                                <div class="stat-card-icon">
+                                    <i class="ri-focus-3-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Info Section -->
+                    <div class="info-section">
+                        <h3><i class="ri-user-settings-line"></i> Personal Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Full Name</label>
+                                <span id="infoFullname">John Doe</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Father's Name</label>
+                                <span id="infoFathername">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Age</label>
+                                <span id="infoAge">25</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Gender</label>
+                                <span id="infoGender">Male</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone</label>
+                                <span id="infoPhone">0300-0000000</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email</label>
+                                <span id="infoEmail">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Address</label>
+                                <span id="infoAddress">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Registration Date</label>
+                                <span id="infoRegDate">-</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Membership Progress -->
+                        <div class="membership-progress">
+                            <div class="progress-header">
+                                <span>Membership Progress</span>
+                                <strong id="progressText">30 days remaining</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Membership Details -->
+                    <div class="info-section">
+                        <h3><i class="ri-medal-line"></i> Membership Details</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Plan Type</label>
+                                <span id="infoPlan">Basic</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Start Date</label>
+                                <span id="infoStartDate">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>End Date</label>
+                                <span id="infoEndDate">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Status</label>
+                                <span id="infoStatus">Active</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <a href="services.html" class="action-btn">
+                                <i class="ri-refresh-line"></i>
+                                <span>Renew Membership</span>
+                            </a>
+                            <a href="services.html#schedule" class="action-btn">
+                                <i class="ri-calendar-line"></i>
+                                <span>Class Schedule</span>
+                            </a>
+                            <a href="contact.html" class="action-btn">
+                                <i class="ri-customer-service-2-line"></i>
+                                <span>Contact Support</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 Fitness Pro Gym. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            
+            if (isLoggedIn === 'true' && userData) {
+                // Show dashboard
+                document.getElementById('noLoginMessage').style.display = 'none';
+                document.getElementById('memberDashboard').style.display = 'block';
+                
+                // Populate data
+                populateDashboard(userData);
+            } else {
+                // Show login message
+                document.getElementById('noLoginMessage').style.display = 'block';
+                document.getElementById('memberDashboard').style.display = 'none';
+            }
+        });
+        
+        function populateDashboard(data) {
+            // User initials
+            const nameParts = data.fullname.split(' ');
+            const initials = nameParts.map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('userInitials').textContent = initials;
+            
+            // Header info
+            document.getElementById('userName').textContent = data.fullname;
+            document.getElementById('memberId').textContent = data.member_id;
+            
+            // Status
+            const statusElement = document.getElementById('memberStatus');
+            statusElement.textContent = capitalizeFirst(data.status);
+            statusElement.className = 'member-status status-' + data.status;
+            
+            // Stats
+            document.getElementById('daysRemaining').textContent = data.days_remaining || '0';
+            document.getElementById('memberPlan').textContent = capitalizeFirst(data.membership_plan);
+            document.getElementById('memberShift').textContent = capitalizeFirst(data.preferred_shift) || 'Not Set';
+            document.getElementById('memberGoal').textContent = formatGoal(data.fitness_goals) || 'Not Set';
+            
+            // Personal info
+            document.getElementById('infoFullname').textContent = data.fullname;
+            document.getElementById('infoFathername').textContent = data.fathername || '-';
+            document.getElementById('infoAge').textContent = data.age + ' years';
+            document.getElementById('infoGender').textContent = capitalizeFirst(data.gender);
+            document.getElementById('infoPhone').textContent = data.phone;
+            document.getElementById('infoEmail').textContent = data.email || '-';
+            document.getElementById('infoAddress').textContent = data.address || '-';
+            document.getElementById('infoRegDate').textContent = formatDate(data.registration_date);
+            
+            // Membership info
+            document.getElementById('infoPlan').textContent = capitalizeFirst(data.membership_plan) + ' Plan';
+            document.getElementById('infoStartDate').textContent = formatDate(data.membership_start);
+            document.getElementById('infoEndDate').textContent = formatDate(data.membership_end);
+            document.getElementById('infoStatus').textContent = capitalizeFirst(data.status);
+            
+            // Progress
+            const totalDays = getTotalDays(data.membership_plan);
+            const daysUsed = totalDays - (data.days_remaining || 0);
+            const progressPercent = Math.min(100, (daysUsed / totalDays) * 100);
+            
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('progressText').textContent = (data.days_remaining || 0) + ' days remaining';
+        }
+        
+        function capitalizeFirst(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+        
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+        
+        function formatGoal(goal) {
+            const goals = {
+                'weightloss': 'Weight Loss',
+                'muscle': 'Muscle Building',
+                'fitness': 'General Fitness',
+                'strength': 'Strength Training',
+                'flexibility': 'Flexibility & Yoga'
+            };
+            return goals[goal] || goal;
+        }
+        
+        function getTotalDays(plan) {
+            const days = {
+                'basic': 30,
+                'standard': 90,
+                'premium': 180,
+                'annual': 365
+            };
+            return days[plan] || 30;
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userData');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

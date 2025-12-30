@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Fitness Pro Gym</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2936/2936886.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-icon"></div>
+            <p style="margin-top: 20px; color: #ff4d4d;">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <i class="ri-boxing-fill"></i>
+            FITNESS <span>PRO</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="services.html" class="nav-link">Services</a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+            <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+        <a href="admission.html" class="nav-cta">Join Now</a>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Contact <span>Us</span></h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Contact</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="contact-info" data-aos="fade-right">
+                <div style="margin-bottom: 30px;">
+                    <span class="section-badge">Get In Touch</span>
+                    <h2 style="font-family: 'Oswald', sans-serif; font-size: 2.5rem; margin-top: 15px;">
+                        We'd Love To <span style="background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hear From You</span>
+                    </h2>
+                    <p style="color: var(--gray-text); margin-top: 15px;">
+                        Have questions about our gym, membership plans, or services? 
+                        Feel free to reach out to us. We're here to help!
+                    </p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="ri-map-pin-line"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Our Location</h4>
+                        <p>Fitness Pro Gym, Near Lal Masjid,<br>Opposite KFC, Shaheed Road, Sukkur</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="ri-phone-line"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Phone Number</h4>
+                        <p>+92 300 1234567<br>+92 321 7654321</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="ri-mail-line"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Email Address</h4>
+                        <p>hassan@gym.com<br>info@fitnessprogym.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="ri-time-line"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Working Hours</h4>
+                        <p>Monday - Saturday: 6:00 AM - 9:00 PM<br>Sunday: 8:00 AM - 2:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form" data-aos="fade-left">
+                <h3 style="font-family: 'Oswald', sans-serif; font-size: 1.8rem; margin-bottom: 30px;">
+                    <i class="ri-mail-send-line" style="color: var(--primary-color);"></i> Send Us A Message
+                </h3>
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name"><i class="ri-user-line"></i> Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="ri-mail-line"></i> Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone"><i class="ri-phone-line"></i> Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject"><i class="ri-bookmark-line"></i> Subject</label>
+                            <select id="subject" name="subject">
+                                <option value="">Select a subject</option>
+                                <option value="membership">Membership Inquiry</option>
+                                <option value="training">Personal Training</option>
+                                <option value="schedule">Schedule Information</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message"><i class="ri-chat-1-line"></i> Your Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="ri-send-plane-line"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="section section-dark" id="social">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Follow Us</span>
+            <h2 class="section-title">Connect On <span>Social Media</span></h2>
+            <p class="section-subtitle">Stay updated with our latest news, tips, and fitness content</p>
+        </div>
+        
+        <div class="features-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto;">
+            <a href="https://facebook.com" target="_blank" class="feature-card" data-aos="zoom-in" style="cursor: pointer;">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #1877f2, #3b5998);">
+                    <i class="ri-facebook-fill"></i>
+                </div>
+                <h3 class="feature-title">Facebook</h3>
+                <p class="feature-text">Like our page for updates</p>
+            </a>
+            
+            <a href="https://instagram.com" target="_blank" class="feature-card" data-aos="zoom-in" data-aos-delay="100" style="cursor: pointer;">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);">
+                    <i class="ri-instagram-line"></i>
+                </div>
+                <h3 class="feature-title">Instagram</h3>
+                <p class="feature-text">Follow for fitness tips</p>
+            </a>
+            
+            <a href="https://youtube.com" target="_blank" class="feature-card" data-aos="zoom-in" data-aos-delay="200" style="cursor: pointer;">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #ff0000, #cc0000);">
+                    <i class="ri-youtube-fill"></i>
+                </div>
+                <h3 class="feature-title">YouTube</h3>
+                <p class="feature-text">Watch workout videos</p>
+            </a>
+            
+            <a href="https://wa.me/923001234567" target="_blank" class="feature-card" data-aos="zoom-in" data-aos-delay="300" style="cursor: pointer;">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #25d366, #128c7e);">
+                    <i class="ri-whatsapp-line"></i>
+                </div>
+                <h3 class="feature-title">WhatsApp</h3>
+                <p class="feature-text">Chat with us directly</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section" id="map">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">Find Us</span>
+            <h2 class="section-title">Our <span>Location</span></h2>
+            <p class="section-subtitle">Visit us at our gym location</p>
+        </div>
+        
+        <div data-aos="fade-up" style="border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.3);">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3553.8234567891234!2d68.8571234567890!3d27.7058234567890!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDQyJzIxLjAiTiA2OMKwNTEnMjUuNiJF!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-dark" id="faq">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-badge">FAQs</span>
+            <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+            <p class="section-subtitle">Find answers to common questions</p>
+        </div>
+        
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="feature-card" data-aos="fade-up" style="text-align: left; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="ri-question-line"></i> What are your gym timings?
+                </h3>
+                <p style="color: var(--gray-text);">
+                    We are open Monday to Saturday from 6:00 AM to 9:00 PM, and Sunday from 8:00 AM to 2:00 PM.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100" style="text-align: left; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="ri-question-line"></i> Do you offer trial sessions?
+                </h3>
+                <p style="color: var(--gray-text);">
+                    Yes! We offer a free one-day trial for first-time visitors. Contact us to schedule your visit.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200" style="text-align: left; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="ri-question-line"></i> Is there a separate section for females?
+                </h3>
+                <p style="color: var(--gray-text);">
+                    Yes, we have dedicated female-only sessions during afternoon hours with our female trainer, Ms. Zainab Ahmed.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300" style="text-align: left;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="ri-question-line"></i> Can I freeze my membership?
+                </h3>
+                <p style="color: var(--gray-text);">
+                    Yes, you can freeze your membership for up to 30 days per year for medical or travel reasons. Contact us for details.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section section-gradient" style="text-align: center; padding: 100px 5%;">
+        <div data-aos="fade-up">
+            <h2 style="font-family: 'Oswald', sans-serif; font-size: 3rem; text-transform: uppercase; margin-bottom: 20px;">
+                Ready To <span style="color: var(--primary-color);">Join Us?</span>
+            </h2>
+            <p style="color: var(--gray-text); max-width: 600px; margin: 0 auto 40px;">
+                Don't wait any longer! Start your fitness journey with us today.
+            </p>
+            <a href="admission.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 18px 45px;">
+                <i class="ri-user-add-line"></i> Join Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">
+                    <i class="ri-boxing-fill"></i>
+                    FITNESS <span>PRO</span>
+                </a>
+                <p>
+                    Fitness Pro Gym is your ultimate destination for achieving your fitness goals. 
+                    With expert trainers, modern equipment, and a supportive community.
+                </p>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank"><i class="ri-facebook-fill"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="ri-instagram-line"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="ri-twitter-x-line"></i></a>
+                    <a href="https://youtube.com" target="_blank"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+                    <li><a href="about.html"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="ri-arrow-right-s-line"></i> Services</a></li>
+                    <li><a href="gallery.html"><i class="ri-arrow-right-s-line"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="ri-arrow-right-s-line"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html"><i class="ri-arrow-right-s-line"></i> Personal Training</a></li>
+                    <li><a href="services.html"><i class="ri-arrow-right-s-line"></i> Weight Loss</a></li>
+                    <li><a href="services.html"><i class="ri-arrow-right-s-line"></i> Bodybuilding</a></li>
+                    <li><a href="services.html"><i class="ri-arrow-right-s-line"></i> Yoga Classes</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="ri-map-pin-line"></i> Near Lal Masjid, Sukkur</a></li>
+                    <li><a href="tel:+923001234567"><i class="ri-phone-line"></i> +92 300 1234567</a></li>
+                    <li><a href="mailto:hassan@gym.com"><i class="ri-mail-line"></i> hassan@gym.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Fitness Pro Gym. All Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
